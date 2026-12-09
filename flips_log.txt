@@ -1,0 +1,30 @@
+words of the paper:
+r = 4, word 21213231: [(4, 5, 6)] legs: 3
+r = 5, word 31321: [(1, 3), (2, 4)] legs: 4
+6 <= r <= 200, word 132121 is a 3-cycle on the legs r-2, r, r+2: True
+shortest words, with n legs:
+r = 3 n = 5 : group of order 12 , no such permutation
+r = 3 n = 6 : group of order 36 , no such permutation
+r = 3 n = 7 : group of order 144 , no such permutation
+r = 3 n = 8 : group of order 576 , no such permutation
+r = 4 n = 6 : word 21213231 of length 8 gives [(4, 5, 6)]
+r = 4 n = 7 : word 21213231 of length 8 gives [(4, 5, 6)]
+r = 4 n = 8 : word 21213231 of length 8 gives [(4, 5, 6)]
+r = 4 n = 9 : word 21213231 of length 8 gives [(4, 5, 6)]
+r = 5 n = 7 : word 31321 of length 5 gives [(1, 3), (2, 4)]
+r = 5 n = 8 : word 31321 of length 5 gives [(1, 3), (2, 4)]
+r = 5 n = 9 : word 31321 of length 5 gives [(1, 3), (2, 4)]
+r = 5 n = 10 : word 31321 of length 5 gives [(1, 3), (2, 4)]
+r = 6 n = 8 : word 132121 of length 6 gives [(4, 6, 8)]
+r = 6 n = 9 : word 132121 of length 6 gives [(4, 6, 8)]
+r = 6 n = 10 : word 132121 of length 6 gives [(4, 6, 8)]
+r = 6 n = 11 : word 132121 of length 6 gives [(4, 6, 8)]
+r = 7 n = 9 : word 132121 of length 6 gives [(5, 7, 9)]
+r = 7 n = 10 : word 132121 of length 6 gives [(5, 7, 9)]
+r = 7 n = 11 : word 132121 of length 6 gives [(5, 7, 9)]
+r = 7 n = 12 : word 132121 of length 6 gives [(5, 7, 9)]
+restricted products (all, distinct, not killed, disagreements):
+r = 4 N = 7 : (117649, 5040, 7560, 0)
+r = 4 N = 8 : (262144, 20160, 26880, 0)
+r = 5 N = 7 : (823543, 5040, 5040, 0)
+r = 5 N = 8 : (2097152, 40320, 40320, 0)

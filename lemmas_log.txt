@@ -1,0 +1,10 @@
+k = 7  smallest eigenvalue of the form: N=7: 3.2682, N=8: 5.0613, N=10: 6.9458, N=14: 8.5144, N=35: 10.1730
+k = 8  smallest eigenvalue of the form: N=8: 2.7108, N=9: 4.6610, N=11: 7.1848, N=16: 10.2153, N=40: 13.6534
+k = 9  smallest eigenvalue of the form: N=9: 2.4873, N=10: 4.6375, N=12: 7.8560, N=18: 12.9432, N=45: 18.7936
+parity lemma, k = 7 : patterns 162  violations 0
+parity lemma, k = 9 : patterns 3425  violations 0
+parity lemma, k = 11 : patterns 98253  violations 0
+antipodal lemma, k = 6 : patterns 41  with sum 0: [(0, 1, 2, 0, 1, 2)]  with sum 1: 0  with sum 2: 6
+antipodal lemma, k = 8 : patterns 715  with sum 0: [(0, 1, 2, 3, 0, 1, 2, 3)]  with sum 1: 0  with sum 2: 12
+antipodal lemma, k = 10 : patterns 17722  with sum 0: [(0, 1, 2, 3, 4, 0, 1, 2, 3, 4)]  with sum 1: 0  with sum 2: 20
+antipodal lemma, k = 12 : patterns 580317  with sum 0: [(0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5)]  with sum 1: 0  with sum 2: 30

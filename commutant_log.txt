@@ -1,0 +1,8 @@
+N = 5  d_2 = 11  errors: 4.0e-17 4.0e-17  multiplicities: [5, 6] expected: [5, 6]
+       p = 0.5455, |<FD,B>|^2 - p kappa = 0.0e+00, ||A|| = 1.0000, ||A-FD||_2^2 = 1.6e-31 <= (1-p) kappa = 0.3636, max ||E(Y)||/||Y|| = 0.3278
+N = 6  d_2 = 19  errors: 3.5e-17 3.5e-17  multiplicities: [9, 10] expected: [9, 10]
+       p = 0.6316, |<FD,B>|^2 - p kappa = 3.3e-16, ||A|| = 1.0000, ||A-FD||_2^2 = 3.8e-31 <= (1-p) kappa = 0.3070, max ||E(Y)||/||Y|| = 0.2432
+N = 7  d_2 = 29  errors: 4.2e-17 4.2e-17  multiplicities: [14, 15] expected: [14, 15]
+       p = 0.6897, |<FD,B>|^2 - p kappa = 5.6e-16, ||A|| = 1.0000, ||A-FD||_2^2 = 9.8e-32 <= (1-p) kappa = 0.2660, max ||E(Y)||/||Y|| = 0.2527
+N = 8  d_2 = 41  errors: 2.8e-17 2.8e-17  multiplicities: [20, 21] expected: [20, 21]
+       p = 0.7317, |<FD,B>|^2 - p kappa = -3.3e-16, ||A|| = 1.0000, ||A-FD||_2^2 = 3.9e-31 <= (1-p) kappa = 0.2348, max ||E(Y)||/||Y|| = 0.2270

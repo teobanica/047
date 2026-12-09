@@ -1,0 +1,20 @@
+k =   8: the inequality holds from N = 1302 on, which is 20.34 k^2
+k =  10: the inequality holds from N = 1041 on, which is 10.41 k^2
+k =  12: the inequality holds from N = 2220 on, which is 15.42 k^2
+k =  14: the inequality holds from N = 3183 on, which is 16.24 k^2
+k =  16: the inequality holds from N = 4315 on, which is 16.86 k^2
+k =  20: the inequality holds from N = 7085 on, which is 17.71 k^2
+k =  30: the inequality holds from N = 16968 on, which is 18.85 k^2
+k =  50: the inequality holds from N = 49404 on, which is 19.76 k^2
+k = 100: the inequality holds from N = 204414 on, which is 20.44 k^2
+k = 200: the inequality holds from N = 831238 on, which is 20.78 k^2
+k = 400: the inequality holds from N = 3352096 on, which is 20.95 k^2
+k =  8, N = 1301: eps = 0.0123528, 1 - kappa = 0.0114795, left = 0.9962886, delta = 0.9961387
+k =  8, N = 1302: eps = 0.0123433, 1 - kappa = 0.0114707, left = 0.9959046, delta = 0.9961417
+k = 10, N = 1040: eps = 0.0290323, 1 - kappa = 0.0200312, left = 0.9934747, delta = 0.9932164
+k = 10, N = 1041: eps = 0.0290042, 1 - kappa = 0.0200121, left = 0.9929953, delta = 0.9932230
+k = 12, N = 3168: eps = 0.0151881, 1 - kappa = 0.0088064, left = 0.8332817, delta = 0.9971500
+even k from 8 to 3000, N = 21 k^2: 1218 failures [566, 568, 570]
+even k from 8 to 3000, N = 22 k^2: 0 failures []
+uniform bounds at C = 22: left <= 0.995906, delta >= 0.997908
+limiting constant: 21.120197

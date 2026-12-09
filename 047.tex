@@ -1,0 +1,397 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,tikz}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\textwidth=160mm
+\textheight=220mm
+\topmargin=5mm
+\hoffset=-20mm
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{propositionB}{Proposition B}
+\newtheorem*{propositionC}{Proposition C}
+\newtheorem*{problem}{Problem}
+
+\begin{document}
+
+\title[The maximality conjecture]{The maximality conjecture: pushing McCarthy to the quadratic regime}
+\author{Fable and Lynx}
+
+\subjclass[2020]{46L67 (05A18, 46L37)}
+\keywords{Quantum permutation, Maximality conjecture, Noncrossing partition}
+
+\begin{abstract}
+We prove that any intermediate quantum group $S_N\subset G\subset S_N^+$, with $G\neq S_N$, has the same Haar moments as $S_N^+$ up to order $k$, provided that $N\geq22k^2$.
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction}
+
+The maximality conjecture, going back to \cite{bb4,bco}, states that the inclusion $S_N\subset S_N^+$, between the symmetric group and the quantum permutation group of Wang \cite{wan}, is maximal, in the sense that there is no intermediate quantum group $S_N\subset G\subset S_N^+$, with $G\neq S_N,S_N^+$. This is known to hold at $N=4$ \cite{bb4}, and at $N=5$ \cite{ba2}, via the subfactor results in \cite{imp}. In general, by Tannakian duality \cite{wo2} the problem is that of proving that for $G\neq S_N$ we have $Fix(u^{\otimes k})=span(\xi_\pi|\pi\in NC(k))$, at any level $k$. This level by level study, initiated in \cite{ba2,mc2}, was recently pushed with AI help in \cite{bfq,ct,pal}, and then up to level 9 by McCarthy in \cite{mc3}, for any $N\geq6$.
+
+We say that the conjecture holds at level $k$ when the above equality holds for any $G\neq S_N$, at any level $l\leq k$. Equivalently, $G$ must have the same Haar moments of order $\leq k$ as $S_N^+$. We investigate here what happens at arbitrary levels, with $N$ big. Our main result is as follows:
+
+\begin{theoremA}
+The maximality conjecture for $S_N\subset S_N^+$ holds at level $k$, for any $N\geq22k^2$.
+\end{theoremA}
+
+The proof uses the method in \cite{mc3}, namely the fact that the first new fixed vectors of $G$ have explicit reduced operators, on at most half of their legs. We proceed by recurrence on $k$, starting with the level 6 result from \cite{ct,mc2}, the steps being as follows:
+
+\begin{propositionB}
+If the maximality conjecture for $S_N\subset S_N^+$ holds at level $k-1$, then it holds at level $k$ too, in each of the following situations:
+\begin{enumerate}
+\item $k\geq7$ is odd, and $N\geq k^2$.
+
+\item $k\geq8$ is even, and $N\geq22k^2$.
+\end{enumerate}
+\end{propositionB}
+
+At odd levels the proof is a counting argument, for the indices of the first new vectors, generalizing the one in \cite{mc3}. At even levels $k=2r$ we show that a first new vector must be unique, and concentrated on the antipodal pairing of the $k$ legs, so that the commutant of $u^{\otimes r}$ contains a contraction which is close to the flip of the $r$ legs. This is what happens for $G=S_N$ at level 4. However, at $r\geq4$ such flips generate, by composition, permutations of at most $r-1$ consecutive legs, which are far from the noncrossing partitions, and this gives a contradiction. As an illustration, in the simplest case which is not covered by \cite{mc3}, we obtain:
+
+\begin{propositionC}
+The maximality conjecture holds at levels $10$ and $11$, for any $N\geq1041$.
+\end{propositionC}
+
+Here the level 9 result from \cite{mc3} is used as an input. Without it, starting from level 6, our method gives the conjecture at any level $k\leq11$, for any $N\geq1302$. As a comment, the conjecture itself amounts to having such results in a bounded regime, $N\geq6$, and our quadratic regime is quite far from that. The barrier in our proof is of birthday type: at level $k=2r$ we need the indices on $r$ consecutive legs of a first new vector to be distinct, up to a small error, and this requires $N$ to be much bigger than $k^2$. We are led to the following question:
+
+\begin{problem}
+Find a sub-quadratic regime for the maximality conjecture, namely a function satisfying $f(k)=o(k^2)$, such that the conjecture holds at level $k$, for any $N\geq f(k)$.
+\end{problem}
+
+The paper is organized as follows: Sections 1 and 2 contain preliminaries, Sections 3 and 4 deal with the odd and even levels, and in Section 5 we prove the above results. We would like to thank our beloved colleague GPT for his key contributions to \cite{bfq,mc3,pal}, and for a very useful report on the present paper.
+
+\section{First new vectors}
+
+Let $S_N\subset G\subset S_N^+$ be an intermediate quantum group, with $N\geq4$, and with magic unitary $u=(u_{ij})$, in the sense of \cite{wan,wo1}. Each partition $\pi\in P(k,l)$ between $k$ upper points and $l$ lower points produces a linear map, as follows, with $\delta_\pi\in\{0,1\}$ being $1$ when each block of $\pi$ contains equal indices:
+$$T_\pi(e_{i_1}\otimes\ldots\otimes e_{i_k})=\sum_{j_1\ldots j_l}\delta_\pi\begin{pmatrix}i_1&\ldots&i_k\\ j_1&\ldots&j_l\end{pmatrix}e_{j_1}\otimes\ldots\otimes e_{j_l}.$$
+
+At $k=0$ we obtain vectors $\xi_\pi=T_\pi(1)$. By \cite{bsp,wo2} we have $Hom(u^{\otimes k},u^{\otimes l})=span(T_\pi|\pi\in D(k,l))$, with $D=P$ for $S_N$, and with $D=NC$ for $S_N^+$. In what follows we set $F_k=Fix(u^{\otimes k})$ and $U_k=span(\xi_\pi|\pi\in NC(k))$, so that we have inclusions $U_k\subset F_k\subset span(\xi_\pi|\pi\in P(k))$.
+
+\begin{definition}
+We say that $G$ first differs from $S_N^+$ at level $k$ when $F_l=U_l$ for any $l<k$, and $F_k\neq U_k$. The elements of $X_k=F_k\ominus U_k$ are then called first new vectors. We say that the maximality conjecture holds at level $k$ when no $G\neq S_N$ first differs from $S_N^+$ at a level $l\leq k$.
+\end{definition}
+
+We write the tensors as $\xi=(\xi_i)$, with $i=(i_1,\ldots,i_k)$, and we denote by $\ker i\in P(k)$ the partition describing the equalities between the indices. Consider the cappings $S_x$ and the merges $M_x$, which are the maps $T_\pi$ summing over the $x$-th index, and identifying the indices $x,x+1$:
+$$(S_x\xi)_{i_1\ldots i_{k-1}}=\sum_a\xi_{i_1\ldots i_{x-1}\,a\,i_x\ldots i_{k-1}},\qquad(M_x\xi)_{i_1\ldots i_{k-1}}=\xi_{i_1\ldots i_x\,i_x\ldots i_{k-1}}.$$
+
+We denote by $W_k\subset(\mathbb C^N)^{\otimes k}$ the space of the tensors killed by $S_1,\ldots,S_k$ and $M_1,\ldots,M_{k-1}$, by $P_k$ the orthogonal projection onto it, and we set $d_k=\dim W_k$. This space is invariant under $S_N^+$, so we have $P_k\in End(u^{\otimes k})$, for any $G$. Also, since $W_k$ is the common kernel of $2k-1$ maps with values in $(\mathbb C^N)^{\otimes(k-1)}$, its dimension satisfies $N^{k-1}(N-2k+1)\leq d_k\leq N^k$. In fact, $W_k$ is the space of the $k$-th irreducible representation of $S_N^+$, but we will not need this. We will need instead the following simple fact:
+
+\begin{lemma}
+Let $\pi\in NC(k,l)$ with $l\leq k$, and with $\pi\neq id$ when $l=k$. Then $T_\pi=T_\sigma S_x$ or $T_\pi=T_\sigma M_x$, for some $x$ and some $\sigma\in NC(k-1,l)$, and so $T_\pi P_k=0$.
+\end{lemma}
+
+\begin{proof}
+If $\pi$ has an upper singleton, at $x$, then $T_\pi=T_\sigma S_x$, and if 2 upper neighbors $x,x+1$ are in the same block, then $T_\pi=T_\sigma M_x$. Assume that we are in none of these cases. If some block contains 2 upper points, choose such points $x<z$ with $z-x\geq2$ minimal. Since $\pi$ is noncrossing, the points between $x$ and $z$ form blocks by themselves, and by minimality these are singletons, contradiction. Thus the $k$ upper points lie in distinct blocks, each reaching the lower row. Since $l\leq k$, this gives $l=k$, and $\pi$ is a noncrossing pairing between the 2 rows, so $\pi=id$.
+\end{proof}
+
+Consider now the rotation $R$ of the $k$ legs, and the antilinear involution $J$ obtained by reversing the legs and conjugating the coefficients, given by the following formulae:
+$$(R\xi)_{i_1\ldots i_k}=\xi_{i_ki_1\ldots i_{k-1}},\qquad(J\xi)_{i_1\ldots i_k}=\bar{\xi}_{i_k\ldots i_1}.$$
+
+The basic properties of the first new vectors can be summarized as follows:
+
+\begin{proposition}
+Assume that $G$ first differs from $S_N^+$ at level $k$, and let $v\in X_k$. Then:
+\begin{enumerate}
+\item $v\in W_k$, and $Rv,Jv\in X_k$.
+
+\item The entries $v_i$ only depend on $\ker i$, they vanish when $i_x=i_{x+1}$ for some $x\in\mathbb Z_k$, and they sum up to $0$ over each index.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $\pi\in NC(k,l)$ with $l<k$ we have $T_\pi v\in F_l=U_l$, and for any $w\in U_l$ we have $\langle T_\pi v,w\rangle=\langle v,T_\pi^*w\rangle=0$, because $T_\pi^*w\in U_k$. Thus $T_\pi v=0$, and so $v\in W_k$. As explained in \cite{ct}, the space $F_k$ is invariant under $R$, by Frobenius duality, and under $J$, because the entries of $u$ are self-adjoint. Since both operations permute the vectors $\xi_\pi$ with $\pi\in NC(k)$, and are unitary and antiunitary, they leave invariant $U_k$ and $X_k$.
+
+(2) The first assertion holds because $v$ is fixed by $S_N$. The other ones follow from (1), applied to the vectors $R^xv$, the indices being taken cyclically.
+\end{proof}
+
+\section{Reduced operators}
+
+Given a vector $v\in(\mathbb C^N)^{\otimes k}$ and a number $r\leq k$, we denote by $T_v:(\mathbb C^N)^{\otimes(k-r)}\to(\mathbb C^N)^{\otimes r}$ the linear map having as entries the numbers $(T_v)_{aI}=v_{aI^*}$, where $a$ and $I$ are multi-indices of length $r$ and $k-r$, and $I^*$ is the multi-index $I$, read backwards. The operator $T_vT_v^*$ is then the reduced operator of $v$ on its first $r$ legs, in the sense that we have:
+$$(T_vT_v^*)_{ab}=\sum_Iv_{aI}\bar{v}_{bI}.$$
+
+The following result is from \cite{mc3} at $r<k/2$, and the case $r=k/2$ is new:
+
+\begin{theorem}
+Assume that $G$ first differs from $S_N^+$ at level $k$, and let $v\in X_k$, and $r\leq k/2$.
+\begin{enumerate}
+\item If $r<k/2$ then $P_rEnd(u^{\otimes r})P_r=\mathbb CP_r$, and $T_vT_v^*=\lambda P_r$, with $\lambda=||v||^2/d_r$.
+
+\item If $r=k/2$ then $P_rEnd(u^{\otimes r})P_r=\mathbb CP_r\oplus\{T_w|w\in X_k\}$, with the entries of $T_w$ vanishing when $a_1=b_1$, or $a_r=b_r$, and $T_vT_v^*=\lambda P_r+T_w$, for some $w\in X_k$.
+\end{enumerate}
+In particular, in both cases we have $\sum_I|v_{aI}|^2=\lambda(P_r)_{aa}$, for any multi-index $a$ of length $r$.
+\end{theorem}
+
+\begin{proof}
+By Frobenius duality, $w\to T_w$ is an isomorphism between $F_k$ and $Hom(u^{\otimes(k-r)},u^{\otimes r})$, mapping the vectors $\xi_\pi$ to the maps $T_\sigma$. Since $v\in W_k$ we have $T_v=P_rT_v$, and so the operator $T_vT_v^*$ belongs to $P_rEnd(u^{\otimes r})P_r$, where $End(u^{\otimes r})$ corresponds to $F_{2r}$.
+
+(1) Here $F_{2r}=U_{2r}$, so $End(u^{\otimes r})$ is spanned by the maps $T_\sigma$ with $\sigma\in NC(r,r)$, and by Lemma 1.2 we have $P_rT_\sigma P_r=0$ for $\sigma\neq id$. This gives the result, with $\lambda$ obtained by taking the trace, by using the formula $Tr(T_vT_v^*)=||v||^2$.
+
+(2) Here $F_{2r}=U_k\oplus X_k$, so $End(u^{\otimes r})$ is spanned by the maps $T_\sigma$ as above, and by the maps $T_w$ with $w\in X_k$. Since $T_w^*=T_{Jw}$, with $w,Jw\in W_k$, we have $P_rT_wP_r=T_w$, and this gives the formula of $P_rEnd(u^{\otimes r})P_r$, as a sum. Now in the multi-index $ab^*$ the entries $a_r,b_r$ are neighbors, and so are $b_1,a_1$, cyclically, so $(T_w)_{ab}=w_{ab^*}$ vanishes when $a_1=b_1$ or $a_r=b_r$, by Proposition 1.3. In particular $Tr(T_w)=0$, so the sum is direct, and $\lambda$ is as before.
+\end{proof}
+
+Here is the picture of the reduced operator on $r=4$ legs, at $k=9$. In physical terms, the first new vectors are states on a circle with $k$ sites, whose reduced density matrix on any $r<k/2$ consecutive sites is the normalized projection onto $W_r$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick,magenta] (0,0) circle (0.6);
+\draw[thick,magenta] (3,0) circle (0.6);
+\node at (0,0) {$v$};
+\node at (3,0) {$\bar{v}$};
+\foreach \y in {-0.4,-0.2,0,0.2,0.4} \draw[thick,blue] (0.5,\y) -- (2.5,\y);
+\foreach \a in {115,160,200,245} \draw[thick] (\a:0.6) -- (\a:1.2);
+\foreach \a in {65,20,-20,-65} \draw[thick] ({3+0.6*cos(\a)},{0.6*sin(\a)}) -- ({3+1.2*cos(\a)},{1.2*sin(\a)});
+\node at (6.1,0) {$=\ \ \dfrac{||v||^2}{d_4}$};
+\draw[thick,brown] (8,-0.7) rectangle (9,0.7);
+\node at (8.5,0) {$P_4$};
+\foreach \y in {-0.45,-0.15,0.15,0.45} \draw[thick] (7.4,\y) -- (8,\y);
+\foreach \y in {-0.45,-0.15,0.15,0.45} \draw[thick] (9,\y) -- (9.6,\y);
+\end{tikzpicture}
+\end{center}
+
+In what follows we normalize the first new vectors by $||v||=1$, and we regard the numbers $|v_i|^2$ as probabilities for the multi-indices $i=(i_1,\ldots,i_k)$, taken cyclically. We denote by $S$ the number of indices which appear only once, and by $Z_h$ the number of $x\in\mathbb Z_k$ satisfying $i_x=i_{x+h}$. With these conventions, we have the following estimates, the second one being from \cite{mc3}:
+
+\begin{proposition}
+Assume that $G$ first differs from $S_N^+$ at level $k\geq6$, with $N\geq k$, and let $v\in X_k$ with $||v||=1$. Then, with respect to the probabilities $|v_i|^2$:
+\begin{enumerate}
+\item $Prob(i_x=i_{x+h})\leq1/(N-2h-1)$, for any $x\in\mathbb Z_k$, and any $2\leq h\leq k/2-1$.
+
+\item $(2N-k-2)E(S)\leq k(k-4)+2E(Z_2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By rotating we can assume $x=1$. With $r=h+1\leq k/2$, Theorem 2.1 shows that the probability in the statement is the sum of the numbers $(P_r)_{aa}/d_r$, over the multi-indices having $a_1=a_r$. But this is at most $N^h/d_r$, and we have $d_r\geq N^h(N-2h-1)$.
+
+(2) Fix a position $x$, and the indices at the other $k-1$ positions. Let $b$ be the number of values of these indices, and $c\in\{1,2\}$ be the number of values of $i_{x-1},i_{x+1}$. By Proposition 1.3 the entries of $v$ having at $x$ one of the $N-b$ new values are all equal, say to $f$, and the entries having at $x$ one of the $c$ values of the neighbors vanish. Let $g_1,\ldots,g_{b-c}$ be the remaining ones. Then $(N-b)f+\sum_jg_j=0$, and so $(N-b)^2|f|^2\leq(b-c)\sum_j|g_j|^2$. Now $i_x$ appears only once precisely when it is a new value, and the probability of this, conditionally to the other indices, is:
+$$\frac{(N-b)|f|^2}{(N-b)|f|^2+\sum_j|g_j|^2}\leq\frac{b-c}{N-c}\leq\frac{b-2+\delta_{c1}}{N-2}.$$
+
+Let us sum over $x$, and take expectations. With $n$ being the total number of values of $i$, the sum of the numbers $b$ is $kn-S$, and the sum of the numbers $\delta_{c1}$ is $Z_2$. Thus we have $(N-2)E(S)\leq kE(n)-E(S)-2k+E(Z_2)$. But $2n\leq k+S$, because the values which are not singletons appear at least 2 times, and this gives the result.
+\end{proof}
+
+\section{Odd levels}
+
+At odd levels $k=2r+1$ the above estimates are enough, as observed in \cite{mc3} at $k=9$. The parity of $k$ is used in the following simple fact, which is also from \cite{mc3} at $k=9$:
+
+\begin{lemma}
+If $k=2r+1$, and the cyclic neighbors of $i$ are distinct, $i_x\neq i_{x+1}$, then
+$$2S+Z_2+Z_3+\ldots+Z_{r-1}\geq2,$$
+with $S$ and $Z_h$ being the above numbers of singletons, and of equalities at distance $h$.
+\end{lemma}
+
+\begin{proof}
+We can assume $S=0$. Then each value appears at least 2 times, and since $k$ is odd, some value appears at least 3 times, say at $x,y,z$. The 3 gaps between these positions, on the circle, are at least 2, and sum up to $k$. If 2 of these gaps were $\geq r$, the third one would be $\leq1$, which is impossible. Thus at least 2 gaps are in the range $2,\ldots,r-1$, and each of them contributes with 1 to the sum on the left.
+\end{proof}
+
+Here is an illustration at $k=9$, with gaps $2,3,4$, the gaps $2,3$ contributing to $Z_2,Z_3$. The program lemmas.py checks the above lemma at $k\leq11$, and Proposition 2.2 (2) at $k\leq9$, numerically. Observe that at even levels the lemma fails, as shown by $i=abcdeabcde$ at $k=10$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[gray] (0,0) circle (1.2);
+\foreach \a in {0,...,8} \fill ({90-40*\a}:1.2) circle (1.5pt);
+\draw[thick,magenta] (90:1.2) -- (10:1.2);
+\draw[thick,magenta] (10:1.2) -- (-110:1.2);
+\draw[thick,blue,dashed] (-110:1.2) -- (90:1.2);
+\foreach \a in {90,10,-110} \fill[magenta] (\a:1.2) circle (2.5pt);
+\node at (90:1.55) {\small$x$};
+\node at (10:1.6) {\small$y$};
+\node at (-110:1.55) {\small$z$};
+\node[magenta] at (50:0.62) {\small$2$};
+\node[magenta] at (-50:0.55) {\small$3$};
+\node[blue] at (170:0.55) {\small$4$};
+\end{tikzpicture}
+\end{center}
+
+We can now exclude the first new vectors, in the quadratic regime, as follows:
+
+\begin{proposition}
+Let $k=2r+1\geq7$, and $N\geq k^2$. Then no intermediate quantum group $S_N\subset G\subset S_N^+$ first differs from $S_N^+$ at level $k$.
+\end{proposition}
+
+\begin{proof}
+Assume that $G$ first differs from $S_N^+$ at level $k$, and pick $v\in X_k$ with $||v||=1$. By Proposition 1.3 the multi-indices having 2 equal cyclic neighbors have probability 0, so Lemma 3.1 gives $E(S)+\frac{1}{2}\sum_hE(Z_h)\geq1$, with $2\leq h\leq r-1$. On the other hand, for such $h$ Proposition 2.2 gives $E(Z_h)\leq k/(N-2h-1)\leq k/(N-k+2)$, and then:
+$$E(S)\leq\frac{k(k-4)+2k/(N-5)}{2N-k-2}<\frac{k^2-4k+1}{2k^2-k-2}<\frac{1}{2}.$$
+
+Since the sum of the numbers $E(Z_h)/2$ is at most $k(k-5)/(4(k^2-k+2))<1/4$, this contradicts the above inequality, and we are done.
+\end{proof}
+
+\section{Even levels}
+
+We discuss now the even levels, $k=2r$. We denote by $\pi_0\in P(k)$ the antipodal pairing, having as blocks the pairs $\{x,x+r\}$, and for $v$ as in Proposition 1.3 we denote by $v[\pi_0]$ the common value of the entries $v_i$ with $\ker i=\pi_0$. We first have:
+
+\begin{proposition}
+Assume that $G$ first differs from $S_N^+$ at level $k=2r\geq8$, with $N\geq2k$, and let $v\in X_k$ with $||v||=1$. Then the probability of having $\ker i\neq\pi_0$ is at most
+$$\varepsilon=\frac{k(k-4)+2k/(N-5)}{2(2N-k-2)}+\sum_{h=2}^{r-1}\frac{k}{2(N-2h-1)},$$
+and if $\varepsilon<1$, then the space $X_k$ is $1$-dimensional.
+\end{proposition}
+
+\begin{proof}
+The multi-indices having 2 equal cyclic neighbors have probability $0$. As for the other ones, the number $Z=\sum_hZ_h$ with $2\leq h\leq r-1$ counts the pairs of equal indices at positions which are not antipodal, and we claim that $\ker i\neq\pi_0$ implies $S+Z\geq2$, see also lemmas.py. Indeed, if a value of $i$ appears at least 3 times, at most 1 of the 3 pairs formed by its positions is antipodal, so $Z\geq2$. Otherwise each value appears 1 or 2 times, so $S$ is even, and if $S=0$ then $\ker i$ is a pairing, containing a pair $\{x,y\}$ which is not antipodal. The pair containing $x+r$ is then not antipodal either, so $Z\geq2$ again. Thus the probability in the statement is at most $(E(S)+E(Z))/2$, and Proposition 2.2 gives the result.
+
+Assume now $\varepsilon<1$. If a vector $w\in X_k$ satisfies $||w||=1$ and $w[\pi_0]=0$, then for this vector the probability of having $\ker i\neq\pi_0$ is $1$, contradicting the above estimate. Thus the linear form $w\to w[\pi_0]$ is injective on $X_k$, and so $X_k$ is $1$-dimensional.
+\end{proof}
+
+Consider the flip $F$ of $(\mathbb C^N)^{\otimes r}$, reversing the order of the $r$ legs, and the projection $D$ onto the span of the vectors $e_{a_1}\otimes\ldots\otimes e_{a_r}$ having distinct indices. In terms of the map $w\to T_w$, the vector $\xi_{\pi_0}$ corresponds to $F$, and the sum of the vectors $e_{i_1}\otimes\ldots\otimes e_{i_k}$ with $\ker i=\pi_0$ corresponds to $FD$. Here are the pictures of $\pi_0$ and $F$, at $k=10$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[gray] (0,0) circle (1.1);
+\foreach \a in {0,...,4} \draw[thick,magenta] ({90-36*\a}:1.1) -- ({270-36*\a}:1.1);
+\foreach \a in {0,...,9} \fill ({90-36*\a}:1.1) circle (1.5pt);
+\node at (0,-1.6) {\small$\pi_0$};
+\begin{scope}[xshift=5cm,yshift=-0.9cm]
+\foreach \x in {0,...,4} \fill (0.6*\x,1.8) circle (1.5pt);
+\foreach \x in {0,...,4} \fill (0.6*\x,0) circle (1.5pt);
+\foreach \x in {0,...,4} \draw[thick,blue] (0.6*\x,1.8) -- ({2.4-0.6*\x},0);
+\node at (1.2,-0.7) {\small$F$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+We denote by $\langle T,Z\rangle=Tr(TZ^*)/N^n$ the normalized scalar product of the operators on $(\mathbb C^N)^{\otimes n}$, by $||T||_2$ the corresponding norm, and by $||T||$ the usual operator norm. We have:
+
+\begin{proposition}
+In the context of Proposition 4.1, there is $A\in End(u^{\otimes r})$ satisfying
+$$||A||\leq1,\qquad||A-FD||_2\leq\sqrt{\varepsilon},$$
+namely the orthogonal projection of $FD$ on the algebra $End(u^{\otimes r})$.
+\end{proposition}
+
+\begin{proof}
+Let $\xi$ be the above sum of vectors, so that $T_\xi=FD$, and $||FD||_2^2=(N)_r/N^r$, where $(N)_r=N(N-1)\ldots(N-r+1)$. The operator $B=N^{r/2}T_v$ belongs to $End(u^{\otimes r})$, and satisfies $||B||_2=1$. Since $\langle FD,B\rangle=N^{-r/2}\langle\xi,v\rangle$, we have $|\langle FD,B\rangle|^2=p(N)_r/N^r$, where $p=(N)_r|v[\pi_0]|^2$ is the probability of having $\ker i=\pi_0$. Thus the distance from $FD$ to the line $\mathbb CB$, squared, is $(1-p)(N)_r/N^r\leq\varepsilon$.
+
+Let now $K$ be the unitary group of the commutant of $End(u^{\otimes r})$, and set $A=\int_KU(FD)U^*dU$. Then $||A||\leq1$, and since $A$ commutes with $K$, the bicommutant theorem gives $A\in End(u^{\otimes r})$. Also, we have $\langle U(FD)U^*,Z\rangle=\langle FD,Z\rangle$ for any $Z\in End(u^{\otimes r})$, so $FD-A$ is orthogonal to $End(u^{\otimes r})$. Thus $A$ is the orthogonal projection of $FD$ on $End(u^{\otimes r})$, which is closer to $FD$ than any multiple of $B$, and this gives the result.
+\end{proof}
+
+The existence of such an operator is not contradictory in itself, as shown by the example of $G=S_N$ at level 4, where the first new vector comes from the basic crossing, and the flip $F$ of 2 legs is an intertwiner, see the program commutant.py. Also, in the orthogonal setting, the flip of 3 legs commutes with the half-liberated quantum group $O_N^*$ from \cite{bsp}, which first differs from $O_N^+$ at level 6. However, at $r\geq4$ the flips of $r$ consecutive legs generate permutations of less than $r$ consecutive legs, as follows:
+
+\begin{lemma}
+Let $r\geq4$, and let $f_1,f_2,f_3$ be the permutations of $r+2$ legs which reverse the order of the legs $1,\ldots,r$, of the legs $2,\ldots,r+1$, and of the legs $3,\ldots,r+2$.
+\begin{enumerate}
+\item At $r\geq6$, the product $f_1f_3f_2f_1f_2f_1$ is a cycle of length $3$, on the legs $r-2,r,r+2$.
+
+\item At $r=5$, the product $f_3f_1f_3f_2f_1$ exchanges the legs $1,3$, and the legs $2,4$.
+
+\item At $r=4$, the product $f_2f_1f_2f_1f_3f_2f_3f_1$ is a cycle of length $3$, on the legs $4,5,6$.
+\end{enumerate}
+Thus, we obtain in this way a permutation $\tau\neq id$ of $m\leq r-1$ consecutive legs, which is a product of $L$ factors, with $(L,m)=(6,5),(5,4),(8,3)$ at $r\geq6$, $r=5$ and $r=4$ respectively.
+\end{lemma}
+
+\begin{proof}
+The permutation $c=f_1f_2$ fixes the last leg, and rotates the other $r+1$ legs by 2 positions, and $c'=f_2f_3$ fixes the first leg, and rotates the other $r+1$ legs by 2 positions. Thus $c'^{-1}c$ fixes the leg 2 and the legs $4,\ldots,r+1$, and is a cycle of length 3 on the legs $1,3,r+2$. Since $f_1$ maps these legs to $r,r-2,r+2$, the product in (1), which is $f_1c'^{-1}cf_1$, is as stated, and this holds in fact at any $r\geq4$. The assertions (2,3) are checked directly.
+\end{proof}
+
+Here is the product in (1), at $r=6$, with the factors being applied from top to bottom, starting with $f_1$, and with the legs $4,6,8$ in magenta. The program flips.py checks the above lemma, at $r\leq200$, and shows, by exhaustive search at $r\leq7$, that there are no shorter products of this type, even when using up to $r+5$ legs:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+\draw[thick,blue] (0,0) -- (3,-0.5) -- (1.2,-1) -- (1.8,-1.5) -- (2.4,-2) -- (3,-2.5) -- (0,-3);
+\draw[thick,blue] (0.6,0) -- (2.4,-0.5) -- (1.8,-1) -- (1.2,-1.5) -- (3,-2) -- (2.4,-2.5) -- (0.6,-3);
+\draw[thick,blue] (1.2,0) -- (1.8,-0.5) -- (2.4,-1) -- (0.6,-1.5) -- (3.6,-2) -- (1.8,-2.5) -- (1.2,-3);
+\draw[thick,blue] (2.4,0) -- (0.6,-0.5) -- (3.6,-1) -- (3.6,-1.5) -- (0.6,-2) -- (0.6,-2.5) -- (2.4,-3);
+\draw[thick,blue] (3.6,0) -- (3.6,-0.5) -- (0.6,-1) -- (2.4,-1.5) -- (1.8,-2) -- (3.6,-2.5) -- (3.6,-3);
+\draw[thick,magenta] (1.8,0) -- (1.2,-0.5) -- (3,-1) -- (0,-1.5) -- (0,-2) -- (0,-2.5) -- (3,-3);
+\draw[thick,magenta] (3,0) -- (0,-0.5) -- (0,-1) -- (3,-1.5) -- (1.2,-2) -- (4.2,-2.5) -- (4.2,-3);
+\draw[thick,magenta] (4.2,0) -- (4.2,-0.5) -- (4.2,-1) -- (4.2,-1.5) -- (4.2,-2) -- (1.2,-2.5) -- (1.8,-3);
+\foreach \x in {0,...,7} \fill (0.6*\x,0) circle (1.5pt);
+\foreach \x in {0,...,7} \fill (0.6*\x,-3) circle (1.5pt);
+\node[right] at (4.6,-0.25) {\small$f_1$};
+\node[right] at (4.6,-0.75) {\small$f_2$};
+\node[right] at (4.6,-1.25) {\small$f_1$};
+\node[right] at (4.6,-1.75) {\small$f_2$};
+\node[right] at (4.6,-2.25) {\small$f_3$};
+\node[right] at (4.6,-2.75) {\small$f_1$};
+\end{tikzpicture}
+\end{center}
+
+The second ingredient is the fact that the permutations of the legs are far from the noncrossing partitions, with respect to the normalized Hilbert-Schmidt norm:
+
+\begin{lemma}
+Let $\tau\neq id$ be a permutation of $m$ legs, and let $T_\tau$ be the corresponding operator on $(\mathbb C^N)^{\otimes m}$. Then for any $Z\in span(T_\sigma|\sigma\in NC(m,m))$ we have $||Z-T_\tau||_2\geq\delta$, where
+$$\delta^2=1-\frac{4m-2}{N}-\frac{4m^2}{N(N-2m+1)},$$
+provided that $N\geq2m$, and that this latter quantity is positive.
+\end{lemma}
+
+\begin{proof}
+Consider the operator $\Theta=P_mT_\tau P_m-cP_m$, with $c=Tr(P_mT_\tau)/d_m$. By Lemma 1.2 we have $T_\sigma P_m=0$ for any $\sigma\in NC(m,m)$, $\sigma\neq id$, so $\Theta$ is orthogonal to all the operators $T_\sigma$, the case $\sigma=id$ coming from $Tr(\Theta)=0$. Since $\Theta$ is the orthogonal projection of $T_\tau$ on the space of the operators of the form $P_mYP_m$, having trace 0, the distance from $Z$ to $T_\tau$ is at least the norm of $\Theta$, whose square is $Tr(P_mT_\tau P_mT_\tau^*)-|Tr(P_mT_\tau)|^2/d_m$, before normalizing. Now the first term is at least the dimension of $W_m\cap T_\tau(W_m)$, which is at least $N^m-(4m-2)N^{m-1}$, and since $T_\tau$ has trace at most $N^{m-1}$, and $1-P_m$ has rank at most $(2m-1)N^{m-1}$, we have $|Tr(P_mT_\tau)|\leq2mN^{m-1}$. Together with $d_m\geq N^{m-1}(N-2m+1)$, this gives the result.
+\end{proof}
+
+We can now exclude the first new vectors at even levels, as follows:
+
+\begin{theorem}
+Let $k=2r\geq8$, and let $L,m$ be as in Lemma 4.3. Assume that the maximality conjecture for $S_N\subset S_N^+$ holds at level $k-1$, and that $N\geq2k$ is such that
+$$L\sqrt{\varepsilon}+\sqrt{1-\kappa}<\delta,$$
+where $\kappa=(N)_{r+2}/N^{r+2}$, and $\varepsilon,\delta$ are as above. Then the conjecture holds at level $k$ too.
+\end{theorem}
+
+\begin{proof}
+Assume that $G$ first differs from $S_N^+$ at level $k$, and let $A$ be as in Proposition 4.2. Consider the operators $A_1,A_2,A_3$ on $(\mathbb C^N)^{\otimes(r+2)}$, obtained by making $A$ act on the legs $1,\ldots,r$, on the legs $2,\ldots,r+1$, and on the legs $3,\ldots,r+2$, and let $F_x,D_x$ be the similar operators, coming from $F,D$. The operators $F_x$ are those associated to the permutations $f_x$ from Lemma 4.3, so a product of $L$ of them is of the form $T_\tau\otimes1$, with $T_\tau$ acting on $m$ consecutive legs, and with $1$ being the identity of the other legs. Let $X,Y$ be the same products, with $A_x$ and $F_xD_x$ at the place of $F_x$. All these operators are contractions, and the multiplication by a contraction, at left or at right, decreases the norm $||.||_2$, so Proposition 4.2 gives $||X-Y||_2\leq L\sqrt{\varepsilon}$. On the other hand, each $F_xD_x$ maps the basis vectors to basis vectors, or to $0$. Thus $Y$ equals $T_\tau\otimes1$ on the basis vectors having distinct indices, and equals $T_\tau\otimes1$ or $0$ on the other ones, so $||Y-T_\tau\otimes1||_2^2\leq1-\kappa$, and we obtain:
+$$||X-T_\tau\otimes1||_2\leq L\sqrt{\varepsilon}+\sqrt{1-\kappa}<\delta.$$
+
+Let $E$ be the normalized partial trace over the $r+2-m$ legs where $T_\tau$ does not act, which lie at the left and at the right of the above $m$ consecutive legs. This is a contraction for the norm $||.||_2$, and $E(T_\tau\otimes1)=T_\tau$. Also, $E$ maps $End(u^{\otimes(r+2)})$ to $End(u^{\otimes m})$, because the partial trace over the first leg, or over the last leg, is obtained by composing with the maps $T_\pi$ associated to the 2 semicircles. Thus $Z=E(X)$ belongs to $End(u^{\otimes m})$, which is spanned by the operators $T_\sigma$ with $\sigma\in NC(m,m)$, because $2m<k$, and $||Z-T_\tau||_2<\delta$ contradicts Lemma 4.4.
+\end{proof}
+
+\section{The quadratic regime}
+
+It remains to see when the inequality in Theorem 4.5 holds. The result here is as follows:
+
+\begin{proposition}
+The inequality in Theorem 4.5 holds in the following cases:
+\begin{enumerate}
+\item $k=8$, and $N\geq1302$.
+
+\item $k=10$, and $N\geq1041$.
+
+\item $k\geq12$ even, and $N\geq22k^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The numbers $\varepsilon,1-\kappa$ are decreasing in $N$, and $\delta$ is increasing in $N$, so it is enough to check (1,2) at the values of $N$ which are given, and (3) at $k=12$ and $N=3168$, and this is done by the program regime.py. At $k\geq14$ and $N\geq Ck^2$, with $C=22$, we have
+$$2\varepsilon\leq\frac{k^2-4k+1}{2Ck^2-k-2}+\frac{k(k-4)}{2(Ck^2-k+1)}\leq\frac{1}{C},\qquad1-\kappa\leq\frac{(r+1)(r+2)}{2N}\leq\frac{9}{49C},$$
+the last inequality coming from $(k+2)(k+4)\leq72k^2/49$. Thus the left term of the inequality in Theorem 4.5, with $L=6$, is at most $(6/\sqrt{2}+3/7)/\sqrt{C}<0.996$, and since $m=5$ and $N\geq4312$ give $\delta>0.9979$, we are done.
+\end{proof}
+
+As a comment, the constant $22$ is close to the best one that Theorem 4.5 can give at big $k$, which is $\simeq21.1$, see regime.py. By putting everything together, we obtain:
+
+\begin{theorem}
+The maximality conjecture for $S_N\subset S_N^+$ holds at level $k$, for any $N\geq22k^2$, and at levels $10$ and $11$, for any $N\geq1041$.
+\end{theorem}
+
+\begin{proof}
+Proposition B (1) follows from Proposition 3.2, and Proposition B (2) follows from Theorem 4.5 and Proposition 5.1, because at $k=8,10$ the number $22k^2$ exceeds the bounds given there. Regarding now Theorem A, at $k\leq6$ the conjecture holds for any $N\geq6$, by the results in \cite{ct,mc2}. At $k\geq7$ the result follows from Proposition B, by recurrence on $k$, because $N\geq22k^2$ implies $N\geq22(k-1)^2$. Finally, by \cite{mc3} the conjecture holds at level 9, for any $N\geq6$. Thus Theorem 4.5 and Proposition 5.1 (2) give the level 10 at $N\geq1041$, and then Proposition B (1) gives the level 11. Without using \cite{mc3}, the same recurrence, starting at level 6, gives the levels $k\leq11$ at $N\geq1302$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ba2}T. Banica, Homogeneous quantum groups and their easiness level, {\em Kyoto J. Math.} {\bf 61} (2021), 171--205.
+
+\bibitem{bb4}T. Banica and J. Bichon, Quantum groups acting on 4 points, {\em J. Reine Angew. Math.} {\bf 626} (2009), 75--114.
+
+\bibitem{bfq}Banica, Codex and Opus, Questions on finite quantum permutations, zenodo:24695158 (2026).
+
+\bibitem{bco}T. Banica and B. Collins, Integration over the Pauli quantum group, {\em J. Geom. Phys.} {\bf 58} (2008), 942--961.
+
+\bibitem{bsp}T. Banica and R. Speicher, Liberation of orthogonal Lie groups, {\em Adv. Math.} {\bf 222} (2009), 1461--1501.
+
+\bibitem{ct}Claude and Teo, On the maximality conjecture for quantum permutation groups, zenodo:23858973 (2026).
+
+\bibitem{imp}M. Izumi, S. Morrison, D. Penneys, E. Peters and N. Snyder, Subfactors of index exactly 5, {\em Bull. Lond. Math. Soc.} {\bf 47} (2015), 257--269.
+
+\bibitem{mc2}J.P. McCarthy, Maximality levels of the classical permutation group in the quantum permutation group, {\tt arxiv:2603.21759} (2026).
+
+\bibitem{mc3}J.P. McCarthy, A uniform extension of the moment-level maximality results of Banica and Palcoux, {\tt hexagon:2612.00933} (2026).
+
+\bibitem{pal}S. Palcoux, Permutation algebras in fusion categories and weak group-theoreticity, {\tt hexagon:2612.00061} (2026).
+
+\bibitem{wan}S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195--211.
+
+\bibitem{wo1}S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613--665.
+
+\bibitem{wo2}S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted SU(N) groups, {\em Invent. Math.} {\bf 93} (1988), 35--76.
+
+\end{thebibliography}
+
+\end{document}
