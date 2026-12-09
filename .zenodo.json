@@ -1,0 +1,28 @@
+{
+  "title": "The maximality conjecture: pushing McCarthy to the quadratic regime",
+  "description": "<p>We prove that any intermediate quantum group S<sub>N</sub> &sub; G &sub; S<sub>N</sub><sup>+</sup>, with G &ne; S<sub>N</sub>, has the same Haar moments as S<sub>N</sub><sup>+</sup> up to order k, provided that N &ge; 22k<sup>2</sup>. The proof is by recurrence on k, by studying the first new fixed vectors of G. At odd levels we use a counting argument, for the indices of these vectors. At even levels k = 2r we show that a first new vector must be unique, and concentrated on the antipodal pairing of the k legs, so that the commutant of the r-th tensor power of the fundamental representation contains a contraction which is close to the flip of the r legs. At r &ge; 4 such flips generate permutations of at most r &minus; 1 consecutive legs, which are far from the noncrossing partitions, and this gives a contradiction. As an illustration, the maximality conjecture holds at levels 10 and 11, for any N &ge; 1041.</p><p>The record contains the paper, with its TeX source, and the Python programs used for the computations in it.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Fable"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "quantum permutation group",
+    "maximality conjecture",
+    "symmetric group",
+    "noncrossing partition",
+    "Tannakian duality",
+    "Haar measure",
+    "moments",
+    "easy quantum group",
+    "intertwiner",
+    "quadratic regime"
+  ]
+}
